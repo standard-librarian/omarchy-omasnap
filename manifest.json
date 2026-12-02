@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "standard-librarian.omasnap",
+  "name": "OmaSnap",
+  "version": "1.0.0",
+  "author": "standard-librarian",
+  "license": "MIT",
+  "description": "CleanShot X + Screen Studio for Omarchy: capture, annotate with vector arrows, highlights, privacy redaction, numbered callouts, theme-matched gradient frames, instant OCR, and screen recording.",
+  "kinds": [
+    "overlay",
+    "bar-widget"
+  ],
+  "keepLoaded": true,
+  "entryPoints": {
+    "overlay": "Overlay.qml",
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "OmaSnap",
+    "description": "Quick capture menu, recent captures strip, live recording pill, and instant access to the OmaSnap annotation studio.",
+    "category": "Capture",
+    "aliases": [
+      "screenshot",
+      "snap",
+      "capture",
+      "annotate",
+      "ocr",
+      "record"
+    ],
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "defaultPadding": 40,
+      "cornerRadius": 14,
+      "autoCopy": true,
+      "saveDir": "~/Pictures/OmaSnap"
+    },
+    "schema": [
+      {
+        "key": "defaultPadding",
+        "type": "number",
+        "label": "Default backdrop padding in pixels (0, 24, 40, or 64)",
+        "defaultValue": 40
+      },
+      {
+        "key": "cornerRadius",
+        "type": "number",
+        "label": "Screenshot corner radius in pixels",
+        "defaultValue": 14
+      },
+      {
+        "key": "autoCopy",
+        "type": "boolean",
+        "label": "Automatically copy exported captures to the clipboard",
+        "defaultValue": true
+      },
+      {
+        "key": "saveDir",
+        "type": "string",
+        "label": "Folder where saved captures and recordings are stored",
+        "defaultValue": "~/Pictures/OmaSnap"
+      }
+    ]
+  }
+}
