@@ -83,6 +83,7 @@ main() {
     image_path="$(jq -r '.path // ""' <<<"$cap_out")"
     TEMP_IMAGE="$image_path"
   else
+    # shellcheck disable=SC2088
     if [[ "$image_path" == "~/"* ]]; then
       image_path="${HOME}/${image_path#\~/}"
     fi

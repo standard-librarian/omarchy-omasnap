@@ -34,9 +34,10 @@ emit_error() {
 }
 
 expand_dir() {
-  local d="${1:-~/Pictures/OmaSnap}"
+  local d="${1:-${HOME}/Pictures/OmaSnap}"
   if [[ "$d" == "~" ]]; then
     printf '%s' "$HOME"
+  # shellcheck disable=SC2088
   elif [[ "$d" == "~/"* ]]; then
     printf '%s/%s' "$HOME" "${d#\~/}"
   else
@@ -47,6 +48,7 @@ expand_dir() {
 abbreviate_home() {
   local p="$1"
   if [[ "$p" == "${HOME}/"* ]]; then
+    # shellcheck disable=SC2088
     printf '~/%s' "${p#"${HOME}/"}"
   else
     printf '%s' "$p"
@@ -131,7 +133,7 @@ main() {
   local do_copy="false"
   local do_save="false"
   local do_notify="false"
-  local save_dir="~/Pictures/OmaSnap"
+  local save_dir="${HOME}/Pictures/OmaSnap"
   local list_dir=""
   local list_limit="6"
 
@@ -178,6 +180,7 @@ main() {
     emit_error "Missing required --input <png_file>"
   fi
 
+  # shellcheck disable=SC2088
   if [[ "$input_file" == "~/"* ]]; then
     input_file="${HOME}/${input_file#\~/}"
   fi

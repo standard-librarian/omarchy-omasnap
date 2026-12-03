@@ -89,6 +89,7 @@ main() {
         emit_error "No image path provided" false
       fi
       # Expand leading tilde safely
+      # shellcheck disable=SC2088
       if [[ "$arg_path" == "~/"* ]]; then
         arg_path="${HOME}/${arg_path#\~/}"
       fi

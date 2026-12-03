@@ -302,6 +302,7 @@ else
 fi
 
 # 4f. export.sh --copy --save + --list-recent
+# shellcheck disable=SC2088
 exp_out="$(env "${TEST_ENV[@]}" "$ROOT_DIR/scripts/export.sh" --input "$cap_region_path" --copy --save --save-dir "~/Pictures/OmaSnap" --notify)"
 saved_png="$(jq -r '.path // ""' <<<"$exp_out")"
 if jq -e '.ok == true and .copied == true and .saved == true' <<<"$exp_out" >/dev/null && [[ -s "$saved_png" ]]; then
@@ -310,6 +311,7 @@ else
   fail "export.sh failed: $exp_out"
 fi
 
+# shellcheck disable=SC2088
 recent_out="$(env "${TEST_ENV[@]}" "$ROOT_DIR/scripts/export.sh" --list-recent "~/Pictures/OmaSnap" --limit 6)"
 if jq -e '.ok == true and (.items | length) == 1' <<<"$recent_out" >/dev/null; then
   pass "export.sh --list-recent returned saved capture item"
@@ -325,6 +327,7 @@ else
   fail "record.sh idle status failed: $rec_idle"
 fi
 
+# shellcheck disable=SC2088
 rec_start="$(env "${TEST_ENV[@]}" "$ROOT_DIR/scripts/record.sh" start region gif "~/Pictures/OmaSnap")"
 if jq -e '.ok == true and .recording == true and .format == "gif"' <<<"$rec_start" >/dev/null; then
   pass "record.sh start launched recorder and tracked PID"

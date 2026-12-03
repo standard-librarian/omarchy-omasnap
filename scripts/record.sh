@@ -60,9 +60,10 @@ require_cmds() {
 }
 
 expand_dir() {
-  local d="${1:-~/Pictures/OmaSnap}"
+  local d="${1:-${HOME}/Pictures/OmaSnap}"
   if [[ "$d" == "~" ]]; then
     printf '%s' "$HOME"
+  # shellcheck disable=SC2088
   elif [[ "$d" == "~/"* ]]; then
     printf '%s/%s' "$HOME" "${d#\~/}"
   else
@@ -269,6 +270,7 @@ cmd_stop() {
   if [[ -n "$delivered_path" ]] && command -v notify-send >/dev/null 2>&1 && [[ "${OMASNAP_NOTIFY:-1}" == "1" ]]; then
     local display_path="$delivered_path"
     if [[ "$display_path" == "${HOME}/"* ]]; then
+      # shellcheck disable=SC2088
       display_path="~/${display_path#"${HOME}/"}"
     fi
     notify-send -a "OmaSnap" "Recording Saved" "$display_path" >/dev/null 2>&1 || true
