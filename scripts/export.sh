@@ -35,9 +35,9 @@ emit_error() {
 
 expand_dir() {
   local d="${1:-${HOME}/Pictures/OmaSnap}"
+  # shellcheck disable=SC2088
   if [[ "$d" == "~" ]]; then
     printf '%s' "$HOME"
-  # shellcheck disable=SC2088
   elif [[ "$d" == "~/"* ]]; then
     printf '%s/%s' "$HOME" "${d#\~/}"
   else
